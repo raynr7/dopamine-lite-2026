@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 Dopamine Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink: #FF6B9D;
+  --purple: #C44DFF;
+  --blue: #5B8FFF;
+  --glass: rgba(255,255,255,0.08);
+  --glass-border: rgba(255,255,255,0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+  min-height: 100vh;
+  color: white;
+}
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  display: flex;
+  gap: 32px;
+  z-index: 100;
+}
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+nav a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+nav a:hover { color: white; }
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  margin-bottom: 24px;
+}
+.badge::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #4ADE80;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.gradient {
+  background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 500px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  transition: transform 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  margin-left: 16px;
+}
+.features {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.features h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.card {
+  padding: 28px;
+  transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-4px); }
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+.icon-1 { background: linear-gradient(135deg, var(--pink), #FF8A4C); }
+.icon-2 { background: linear-gradient(135deg, var(--purple), var(--blue)); }
+.icon-3 { background: linear-gradient(135deg, #4ADE80, var(--blue)); }
+.icon-4 { background: linear-gradient(135deg, #FFE156, #FF8A4C); }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; line-height: 1.5; }
+.stats {
+  padding: 40px 20px;
+  text-align: center;
+}
+.stats-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-label { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+footer {
+  padding: 30px;
+  text-align: center;
+  border-top: 1px solid var(--glass-border);
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+}
+@media (max-width: 600px) {
+  nav { padding: 10px 16px; gap: 16px; }
+  nav a:not(.logo) { display: none; }
+  .btn-ghost { margin-left: 0; margin-top: 12px; }
+  .hero { padding: 100px 16px; }
+}
+</style>
+</head>
+<body>
+<nav class="glass">
+  <span class="logo">DOPAMINE</span>
+  <a href="#features">Features</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+<section class="hero">
+  <span class="badge glass">2026 Design Trend</span>
+  <h1><span class="gradient">Dopamine</span> Design</h1>
+  <p>Experience the future of web design. Motion-driven, layered aesthetics that spark joy and engagement.</p>
+  <div>
+    <a href="#" class="btn">Get Started →</a>
+    <a href="#" class="btn btn-ghost">Learn More</a>
+  </div>
+</section>
+<section class="features" id="features">
+  <h2>Crafted for 2026</h2>
+  <div class="grid">
+    <div class="card glass">
+      <div class="card-icon icon-1">🎨</div>
+      <h3>Dopamine Colors</h3>
+      <p>Vibrant, mood-boosting color palettes that increase engagement.</p>
+    </div>
+    <div class="card glass">
+      <div class="card-icon icon-2">✨</div>
+      <h3>Fluid Motion</h3>
+      <p>Smooth animations that guide users naturally through content.</p>
+    </div>
+    <div class="card glass">
+      <div class="card-icon icon-3">🌀</div>
+      <h3>3D Layers</h3>
+      <p>Depth through glassmorphism and layered visual elements.</p>
+    </div>
+    <div class="card glass">
+      <div class="card-icon icon-4">⚡</div>
+      <h3>Instant Impact</h3>
+      <p>Bold typography that captures attention in milliseconds.</p>
+    </div>
+  </div>
+</section>
+<section class="stats">
+  <div class="stats-grid glass">
+    <div>
+      <div class="stat-number">98%</div>
+      <div class="stat-label">Satisfaction</div>
+    </div>
+    <div>
+      <div class="stat-number">3x</div>
+      <div class="stat-label">Engagement</div>
+    </div>
+    <div>
+      <div class="stat-number">50ms</div>
+      <div class="stat-label">Load Time</div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Dopamine Design System</footer>
+</body>
+</html>
